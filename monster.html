@@ -1,0 +1,72 @@
+<html>
+<head>
+    <title>Monster Decision Maker</title>
+</head>
+<body>
+  <style>
+    body {
+        background-color: white;
+        color: black;
+        font-family: Arial, sans-serif;
+    }
+</style>
+
+    <h1>Monster Decision Maker ⚡</h1>
+
+    <label>Do you want a Monster?</label>
+    <select id="wantMonster">
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+    </select>
+
+    <br><br>
+
+    <label>Your money (€):</label>
+    <input type="number" id="myMoney" value="0">
+
+    <br><br>
+
+    <label>Monster price (€):</label>
+    <input type="number" id="monsterPrice" value="2">
+
+    <br><br>
+
+    <label>Store credit (€):</label>
+    <input type="number" id="storeCredit" value="0">
+
+    <br><br>
+
+    <button onclick="decide()">Make decision</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        function decide() {
+            let meWantMonster =
+                document.getElementById("wantMonster").value === "true";
+
+            let myMoney =
+                Number(document.getElementById("myMoney").value);
+
+            let monsterPrice =
+                Number(document.getElementById("monsterPrice").value);
+
+            let storeCredit =
+                Number(document.getElementById("storeCredit").value);
+
+            let result = document.getElementById("result");
+
+            if (meWantMonster === true) {
+                if (monsterPrice <= myMoney + storeCredit) {
+                    result.innerText = "Go buy! ⚡";
+                } else {
+                    result.innerText = "You broke ass 💀";
+                }
+            } else {
+                result.innerText = "Liar 🤨";
+            }
+        }
+    </script>
+
+</body>
+</html>
